@@ -1,53 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laporan Proyek: Toko Komputer - Aplikasi E-Commerce Sederhana
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Identitas Proyek
+- **Nama Proyek**: Toko Komputer
+- **Framework**: Laravel 11.x
+- **Tanggal**: January 12, 2026
+- **Pengembang**: [Nama Anda]
 
-## About Laravel
+## Deskripsi Proyek
+Aplikasi web e-commerce sederhana untuk toko komputer yang memungkinkan pengguna melihat produk, menambah ke keranjang, checkout, dan pembayaran. Menggunakan konsep MVC dengan fitur CRUD lengkap untuk produk dan kategori.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Ketentuan yang Dipenuhi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### A. Batasan Proyek
+#### 1. Ketentuan Umum
+- ✅ Menggunakan Laravel
+- ✅ Menggunakan konsep MVC (Models, Views, Controllers)
+- ✅ Menggunakan database MySQL (via Eloquent ORM)
+- ✅ Menggunakan Eloquent ORM
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+#### 2. Database
+- ✅ Minimal 3 tabel: users, categories, products
+- ✅ Setiap tabel memiliki primary key (id)
+- ✅ Setiap tabel minimal 3 kolom data
 
-## Learning Laravel
+#### 3. Relasi Antar Tabel
+- ✅ Minimal 1 relasi One-to-Many: Category hasMany Products
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+#### 4. Operasi CRUD
+- ✅ Minimal 2 entitas CRUD lengkap: Products (index, create, store, show, edit, update, destroy)
+- ✅ CRUD dilakukan melalui Controller
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+#### 5. Controller & Routing
+- ✅ Minimal 2 Controller: ProductController, CartController, CheckoutController
+- ✅ Menggunakan resource controller: Route::resource('products')
+- ✅ Tidak ada logika bisnis di web.php
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+#### 6. Validasi
+- ✅ Validasi pada tambah dan ubah data
+- ✅ Menggunakan Form Request: StoreProductRequest, UpdateProductRequest
 
-## Laravel Sponsors
+#### 7. Tampilan (View & CSS)
+- ✅ Menggunakan Blade
+- ✅ Halaman daftar data (products/index), form input (create, edit)
+- ✅ Menggunakan CSS (Bootstrap + custom CSS)
+- ✅ Tampilan rapi dan mudah digunakan
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### B. Ketentuan Tambahan
+- ✅ Autentikasi tidak wajib (tidak digunakan)
+- ✅ Seeder ada (CategorySeeder, ProductSeeder)
 
-### Premium Partners
+## Fitur Utama
+1. **Manajemen Produk**: CRUD lengkap dengan upload gambar
+2. **Kategori Produk**: CRUD untuk kategori
+3. **Keranjang Belanja**: Session-based cart dengan update quantity
+4. **Checkout**: Form data diri, alamat, metode pembayaran (Transfer BRI/BNI, COD)
+5. **Pembayaran**: Simulasi pembayaran dengan pengurangan stok otomatis
+6. **UI/UX**: Responsive dengan animasi hover dan badge notifikasi
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Teknologi yang Digunakan
+- **Backend**: Laravel 11.x, PHP 8.x
+- **Database**: MySQL
+- **Frontend**: Blade, Bootstrap 5, Custom CSS
+- **Version Control**: Git
+
+## Struktur Database
+- **users**: id, name, email, password, dll.
+- **categories**: id, name
+- **products**: id, name, price, stock, description, image, category_id
+
+## Cara Instalasi
+1. Clone repository: `git clone [URL_REPO]`
+2. Install dependencies: `composer install`
+3. Copy .env: `cp .env.example .env`
+4. Generate key: `php artisan key:generate`
+5. Setup database di .env
+6. Migrate: `php artisan migrate`
+7. Seed: `php artisan db:seed`
+8. Jalankan: `php artisan serve`
+
+## File Output
+- **Source Code**: toko-komputer.zip (upload ke Google Drive)
+- **Database**: database_backup.sql (upload ke Google Drive)
+- **Link Repository**: [Masukkan link GitHub di sini]
+
+## Kesimpulan
+Proyek ini memenuhi semua ketentuan yang diberikan dengan fitur e-commerce dasar yang lengkap. Kode bersih, terstruktur, dan siap untuk pengembangan lebih lanjut.
+
+---
+*Dibuat untuk memenuhi tugas proyek Laravel.*
 
 ## Contributing
 
