@@ -82,9 +82,11 @@
 
             {{-- MANAGE ACTIONS --}}
             <div class="d-flex gap-2 flex-wrap pt-3" style="border-top:1px solid var(--border);">
-                <a href="{{ route('products.edit', $product) }}" class="btn-warning">
-                    <i class="fas fa-pen"></i> Edit Produk
-                </a>
+                @auth
+                    <a href="{{ route('products.edit', $product) }}" class="btn-warning">
+                        <i class="fas fa-pen"></i> Edit Produk
+                    </a>
+                @endauth
                 <a href="{{ route('products.index') }}" class="btn-secondary">
                     <i class="fas fa-arrow-left"></i> Kembali ke Katalog
                 </a>

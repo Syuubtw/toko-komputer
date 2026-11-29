@@ -15,9 +15,11 @@
                 <a href="#katalog" class="btn-primary">
                     <i class="fas fa-compass"></i> Jelajahi Katalog
                 </a>
-                <a href="{{ route('products.create') }}" class="btn-secondary">
-                    <i class="fas fa-plus"></i> Tambah Produk
-                </a>
+                @auth
+                    <a href="{{ route('products.create') }}" class="btn-secondary">
+                        <i class="fas fa-plus"></i> Tambah Produk
+                    </a>
+                @endauth
             </div>
         </div>
         <div class="hero-stats">
@@ -148,22 +150,24 @@
                             </button>
                         </form>
 
-                        <a href="{{ route('products.edit', $product) }}"
-                           class="btn-warning"
-                           style="padding:8px 10px;"
-                           title="Edit Produk">
-                            <i class="fas fa-pen"></i>
-                        </a>
+                        @auth
+                            <a href="{{ route('products.edit', $product) }}"
+                               class="btn-warning"
+                               style="padding:8px 10px;"
+                               title="Edit Produk">
+                                <i class="fas fa-pen"></i>
+                            </a>
 
-                        <form action="{{ route('products.destroy', $product) }}"
-                              method="POST"
-                              onsubmit="return confirm('Hapus produk {{ addslashes($product->name) }}?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn-danger" style="padding:8px 10px;" title="Hapus Produk">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </form>
+                            <form action="{{ route('products.destroy', $product) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Hapus produk {{ addslashes($product->name) }}?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger" style="padding:8px 10px;" title="Hapus Produk">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        @endauth
                     </div>
                 </article>
             @endforeach

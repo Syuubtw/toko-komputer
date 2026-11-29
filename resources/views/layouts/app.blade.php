@@ -46,9 +46,11 @@
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') || request()->routeIs('products.index') ? 'active' : '' }}">
                 <i class="fas fa-th-large me-1"></i> Produk
             </a>
-            <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
-                <i class="fas fa-tags me-1"></i> Kategori
-            </a>
+            @auth
+                <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                    <i class="fas fa-tags me-1"></i> Kategori
+                </a>
+            @endauth
         </div>
 
         <div class="nav-actions">
@@ -69,10 +71,21 @@
                 @endif
             </a>
 
-            {{-- Manage --}}
-            <a href="{{ route('products.create') }}" class="btn-primary-sm">
-                <i class="fas fa-plus me-1"></i> Tambah Produk
-            </a>
+            @auth
+                <a href="{{ route('products.create') }}" class="btn-primary-sm">
+                    <i class="fas fa-plus me-1"></i> Tambah Produk
+                </a>
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn-secondary" style="padding:7px 12px;font-size:13px;" title="Logout Admin">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="btn-secondary" style="padding:7px 14px;font-size:13px;">
+                    <i class="fas fa-lock me-1"></i> Admin
+                </a>
+            @endauth
         </div>
 
         {{-- Mobile toggle --}}
