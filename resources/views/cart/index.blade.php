@@ -48,7 +48,12 @@
                     <div class="cart-item">
                         <a href="{{ route('products.show', $id) }}" class="cart-item-img">
                             @if(!empty($item['image']))
-                                <img src="{{ asset('storage/' . $item['image']) }}" alt="{{ $item['name'] }}"
+                                @php
+                                    $cartImg = file_exists(public_path('images/' . $item['image']))
+                                        ? asset('images/' . $item['image'])
+                                        : asset('storage/' . $item['image']);
+                                @endphp
+                                <img src="{{ $cartImg }}" alt="{{ $item['name'] }}"
                                      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                                 <div class="img-placeholder sm" style="display:none;"><i class="fas fa-microchip"></i></div>
                             @else

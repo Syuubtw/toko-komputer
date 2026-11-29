@@ -76,9 +76,9 @@
 
             <div class="form-group">
                 <label class="form-label">Gambar Saat Ini</label>
-                @if($product->image)
+                @if($product->image_url)
                     <div class="mb-2">
-                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
+                        <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
                              class="rounded-3 border" style="max-height:150px;object-fit:cover;">
                     </div>
                 @else

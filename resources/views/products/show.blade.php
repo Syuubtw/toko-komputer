@@ -18,8 +18,8 @@
     <div class="product-detail-wrapper">
         {{-- GAMBAR --}}
         <div class="product-detail-img">
-            @if($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}"
+            @if($product->image_url)
+                <img src="{{ $product->image_url }}"
                      alt="{{ $product->name }}"
                      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                 <div class="img-placeholder lg" style="display:none;">
@@ -121,8 +121,8 @@
                 @foreach($relatedProducts as $rel)
                     <a href="{{ route('products.show', $rel) }}" class="product-card">
                         <div class="product-card-img">
-                            @if($rel->image)
-                                <img src="{{ asset('storage/' . $rel->image) }}" alt="{{ $rel->name }}" loading="lazy"
+                            @if($rel->image_url)
+                                <img src="{{ $rel->image_url }}" alt="{{ $rel->name }}" loading="lazy"
                                      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                                 <div class="img-placeholder" style="display:none;"><i class="fas fa-microchip"></i></div>
                             @else

@@ -86,8 +86,8 @@
             @foreach($products as $product)
                 <article class="product-card">
                     <a href="{{ route('products.show', $product) }}" class="product-card-img">
-                        @if($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}"
+                        @if($product->image_url)
+                            <img src="{{ $product->image_url }}"
                                  alt="{{ $product->name }}"
                                  loading="lazy"
                                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
