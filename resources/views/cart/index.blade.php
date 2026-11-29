@@ -1,76 +1,116 @@
 @extends('layouts.app')
 
-@section('content')
-<link rel="stylesheet" href="{{ asset('css/products.css') }}">
+@section('title', 'Keranjang Belanja')
 
+@section('content')
 <div class="container">
 
-    {{-- ================= HEADER ================= --}}
+    <nav class="breadcrumb-nav">
+        <a href="{{ route('home') }}"><i class="fas fa-home me-1"></i>Beranda</a>
+        <span class="sep">/</span>
+        <span>Keranjang Belanja</span>
+    </nav>
+
     <div class="page-header">
         <div>
             <h1>Keranjang Belanja</h1>
-            <p>Produk yang Anda pilih untuk dibeli</p>
+            <p>Periksa kembali komponen yang akan Anda pesan</p>
         </div>
-
-        <div class="header-action">
-            <a href="{{ route('home') }}" class="btn-add">
-                ← Lanjut Belanja
+        <div class="d-flex gap-2">
+            @if(count($cart) > 0)
+                <form action="{{ route('cart.clear') }}" method="POST" onsubmit="return confirm('Kosongkan semua isi keranjang?')">
+                    @csrf
+                    <button type="submit" class="btn-danger">
+                        <i class="fas fa-trash-alt"></i> Kosongkan
+                    </button>
+                </form>
+            @endif
+            <a href="{{ route('home') }}" class="btn-secondary">
+                <i class="fas fa-arrow-left"></i> Lanjut Belanja
             </a>
         </div>
     </div>
 
-    {{-- ================= CART ITEMS ================= --}}
-    @if(count($cart) == 0)
-        <div class="text-center py-5">
-            <h3 class="text-muted">Keranjang masih kosong</h3>
-            <p class="text-muted">Tambahkan produk ke keranjang untuk melanjutkan</p>
-            <a href="{{ route('home') }}" class="btn-add">Mulai Belanja</a>
+    @if(count($cart) === 0)
+        <div class="empty-state card">
+            <div class="empty-state-icon"><i class="fas fa-shopping-cart"></i></div>
+            <h3>Keranjang Masih Kosong</h3>
+            <p>Yuk temukan prosesor, VGA, atau monitor terbaik untuk rakitan PC Anda!</p>
+            <a href="{{ route('home') }}" class="btn-primary">
+                <i class="fas fa-compass"></i> Mulai Belanja
+            </a>
         </div>
     @else
-        <div class="product-grid">
-            @foreach($cart as $id => $item)
-                <div class="product-card">
+        <div class="cart-layout">
+            {{-- ITEMS --}}
+            <div>
+                @foreach($cart as $id => $item)
+                    <div class="cart-item">
+                        <a href="{{ route('products.show', $id) }}" class="cart-item-img">
+                            @if(!empty($item['image']))
+                                <img src="{{ asset('storage/' . $item['image']) }}" alt="{{ $item['name'] }}"
+                                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <div class="img-placeholder sm" style="display:none;"><i class="fas fa-microchip"></i></div>
+                            @else
+                                <div class="img-placeholder sm"><i class="fas fa-microchip"></i></div>
+                            @endif
+                        </a>
 
-                    {{-- GAMBAR --}}
-                    <div class="product-image">
-                        @if($item['image'])
-                            <img src="{{ asset('storage/'.$item['image']) }}"
-                                 alt="{{ $item['name'] }}">
-                        @else
-                            <img src="{{ asset('images/no-image.png') }}"
-                                 alt="No Image">
-                        @endif
-                    </div>
+                        <div class="cart-item-info">
+                            <a href="{{ route('products.show', $id) }}" class="cart-item-name d-block">
+                                {{ $item['name'] }}
+                            </a>
+                            <div class="cart-item-price">
+                                Rp {{ number_format($item['price'], 0, ',', '.') }} / unit
+                            </div>
+                        </div>
 
-                    {{-- BODY --}}
-                    <div class="product-body">
-                        <h3>{{ $item['name'] }}</h3>
-                        <h4>Rp {{ number_format($item['price'],0,',','.') }}</h4>
-                        <p>Jumlah: {{ $item['qty'] }}</p>
-                        <p>Total: Rp {{ number_format($item['price'] * $item['qty'],0,',','.') }}</p>
-                    </div>
-
-                    {{-- ACTION --}}
-                    <div class="product-action">
-                        <form action="{{ route('cart.update', $id) }}" method="POST" class="d-inline">
+                        <form action="{{ route('cart.update', $id) }}" method="POST" class="d-flex align-items-center gap-2">
                             @csrf
-                            <input type="number" name="qty" value="{{ $item['qty'] }}" min="1" onchange="this.form.submit()" style="width: 60px; padding: 4px;">
+                            <div class="qty-control">
+                                <button type="button" onclick="stepQty(this, -1, true)">−</button>
+                                <input type="number" name="qty" value="{{ $item['qty'] }}" min="1"
+                                       max="{{ $item['stock'] ?? 99 }}" onchange="this.form.submit()">
+                                <button type="button" onclick="stepQty(this, 1, true)">+</button>
+                            </div>
                         </form>
 
-                        <form action="{{ route('cart.remove', $id) }}" method="POST" class="d-inline">
+                        <div class="cart-item-total">
+                            Rp {{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}
+                        </div>
+
+                        <form action="{{ route('cart.remove', $id) }}" method="POST">
                             @csrf
-                            <button class="btn outline red">Hapus</button>
+                            <button type="submit" class="btn-danger" style="padding:8px 10px;" title="Hapus item">
+                                <i class="fas fa-times"></i>
+                            </button>
                         </form>
                     </div>
+                @endforeach
+            </div>
 
+            {{-- SUMMARY --}}
+            <aside class="summary-box">
+                <h4>Ringkasan Belanja</h4>
+
+                <div class="summary-row">
+                    <span>Total Barang</span>
+                    <span>{{ collect($cart)->sum('qty') }} unit</span>
                 </div>
-            @endforeach
-        </div>
+                <div class="summary-row">
+                    <span>Ongkos Kirim</span>
+                    <span class="text-success fw-semibold">Gratis</span>
+                </div>
 
-        {{-- TOTAL --}}
-        <div class="mt-4 p-4 bg-white rounded-3 shadow-sm">
-            <h4>Total Pembayaran: Rp {{ number_format(array_sum(array_map(function($item) { return $item['price'] * $item['qty']; }, $cart)),0,',','.') }}</h4>
-            <a href="{{ route('checkout.index') }}" class="btn green mt-3">Check out</a>
+                <div class="summary-row total">
+                    <span>Total Bayar</span>
+                    <span>Rp {{ number_format($total, 0, ',', '.') }}</span>
+                </div>
+
+                <a href="{{ route('checkout.index') }}" class="btn-primary btn-block mt-3">
+                    Lanjut ke Checkout <i class="fas fa-arrow-right"></i>
+                </a>
+            </aside>
         </div>
     @endif
 

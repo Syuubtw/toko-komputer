@@ -1,11 +1,56 @@
-@extends('layout')
-@section('content')
-<h2>Tambah Kategori</h2>
+@extends('layouts.app')
 
-<form action="{{ route('categories.store') }}" method="POST">
-@csrf
-Nama: <input name="name"><br>
-Deskripsi: <textarea name="description"></textarea><br>
-<button>Simpan</button>
-</form>
+@section('title', 'Tambah Kategori')
+
+@section('content')
+<div class="container" style="max-width:560px;">
+
+    <nav class="breadcrumb-nav">
+        <a href="{{ route('home') }}"><i class="fas fa-home me-1"></i>Beranda</a>
+        <span class="sep">/</span>
+        <a href="{{ route('categories.index') }}">Kategori</a>
+        <span class="sep">/</span>
+        <span>Tambah</span>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1>Tambah Kategori</h1>
+            <p>Buat kategori produk baru</p>
+        </div>
+        <a href="{{ route('categories.index') }}" class="btn-secondary">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+    </div>
+
+    <div class="form-card">
+        @if($errors->any())
+            <div class="error-box">
+                <ul>
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('categories.store') }}" method="POST">
+            @csrf
+
+            <div class="form-group">
+                <label class="form-label" for="name">Nama Kategori <span class="text-danger">*</span></label>
+                <input type="text" id="name" name="name" class="form-control"
+                       value="{{ old('name') }}" placeholder="Contoh: RAM / Memory" required autofocus>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn-primary flex-grow-1 justify-content-center">
+                    <i class="fas fa-save"></i> Simpan Kategori
+                </button>
+                <a href="{{ route('categories.index') }}" class="btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+
+</div>
 @endsection

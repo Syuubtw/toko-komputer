@@ -149,16 +149,16 @@ Turbo hingga 5.0GHz. Sangat kuat untuk produksi konten."],
 
 
             // ---------------- MONITOR (8) ----------------
-            ['category'=>'Monitor','name'=>'24\" IPS 1080p 75Hz','price'=>1200000,'stock'=>20,'image'=>'products/mon1.jpg',
+            ['category'=>'Monitor','name'=>'24" IPS 1080p 75Hz','price'=>1200000,'stock'=>20,'image'=>'products/mon1.jpg',
             'description'=>"Monitor IPS dengan warna akurat dan sudut lebar."],
 
-            ['category'=>'Monitor','name'=>'27\" IPS 1080p 75Hz','price'=>1700000,'stock'=>18,'image'=>'products/mon2.jpg',
+            ['category'=>'Monitor','name'=>'27" IPS 1080p 75Hz','price'=>1700000,'stock'=>18,'image'=>'products/mon2.jpg',
             'description'=>"Layar besar nyaman untuk multitasking."],
 
-            ['category'=>'Monitor','name'=>'24\" 144Hz Gaming','price'=>1900000,'stock'=>15,'image'=>'products/mon3.jpg',
+            ['category'=>'Monitor','name'=>'24" 144Hz Gaming','price'=>1900000,'stock'=>15,'image'=>'products/mon3.jpg',
             'description'=>"Refresh tinggi untuk competitive esports."],
 
-            ['category'=>'Monitor','name'=>'27\" 144Hz Gaming','price'=>2400000,'stock'=>14,'image'=>'products/mon4.jpg',
+            ['category'=>'Monitor','name'=>'27" 144Hz Gaming','price'=>2400000,'stock'=>14,'image'=>'products/mon4.jpg',
             'description'=>"Perpaduan manis gaming dan produktivitas."],
 
             ['category'=>'Monitor','name'=>'1440p 165Hz','price'=>3150000,'stock'=>10,'image'=>'products/mon5.jpg',
@@ -167,10 +167,10 @@ Turbo hingga 5.0GHz. Sangat kuat untuk produksi konten."],
             ['category'=>'Monitor','name'=>'4K UHD 60Hz','price'=>3900000,'stock'=>9,'image'=>'products/mon6.jpg',
             'description'=>"Cocok editing foto/video & produktivitas."],
 
-            ['category'=>'Monitor','name'=>'Ultrawide 34\"','price'=>5400000,'stock'=>6,'image'=>'products/mon7.jpg',
+            ['category'=>'Monitor','name'=>'Ultrawide 34"','price'=>5400000,'stock'=>6,'image'=>'products/mon7.jpg',
             'description'=>"Super luas untuk work + gaming immersion."],
 
-            ['category'=>'Monitor','name'=>'OLED 27\"','price'=>9800000,'stock'=>3,'image'=>'products/mon8.jpg',
+            ['category'=>'Monitor','name'=>'OLED 27"','price'=>9800000,'stock'=>3,'image'=>'products/mon8.jpg',
             'description'=>"OLED premium, warna sempurna + response time 0.1ms."],
         ];
 
