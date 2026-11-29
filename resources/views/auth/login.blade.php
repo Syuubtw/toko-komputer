@@ -54,6 +54,18 @@
                 <i class="fas fa-sign-in-alt"></i> Masuk
             </button>
         </form>
+
+        <div class="mt-4 p-3 rounded-3" style="background:var(--surface2);border:1px solid var(--border);font-size:13px;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-dark"><i class="fas fa-key text-primary me-1"></i> Akun Demo Admin</span>
+                <button type="button" class="btn-outline-primary" style="padding:3px 10px;font-size:12px;"
+                        onclick="document.getElementById('email').value='admin@techstore.id';document.getElementById('password').value='TechStore#2026';">
+                    Isi Otomatis
+                </button>
+            </div>
+            <div class="text-muted">Email: <code class="text-dark">admin@techstore.id</code></div>
+            <div class="text-muted">Password: <code class="text-dark">TechStore#2026</code></div>
+        </div>
     </div>
 
 </div>
